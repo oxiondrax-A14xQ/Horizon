@@ -24,12 +24,12 @@
     ],
     "temperature": 0.3,
     "max_tokens": 8192,
-    "throttle_sec": 4.5,
+    "throttle_sec": 0.5,
     "languages": [
       "en"
     ],
-    "analysis_concurrency": 1,
-    "enrichment_concurrency": 1
+    "analysis_concurrency": 4,
+    "enrichment_concurrency": 4
   },
   "processing": {
     "profiles_dir": "profiles",
@@ -95,8 +95,8 @@
     ],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 25,
-      "min_score": 130,
+      "fetch_top_stories": 15,
+      "min_score": 180,
       "category": "tech-news",
       "profile": "tech-news"
     },
@@ -194,7 +194,7 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 16,
+    "max_items": 12,
     "group_by": "profile",
     "profile_order": [
       "tech-news",
@@ -205,14 +205,14 @@
     "category_groups": {
       "tech-ai": {
         "name": "Tech & AI News",
-        "limit": 9,
+        "limit": 7,
         "categories": [
           "tech-news"
         ]
       },
       "engineering": {
         "name": "Engineering Deep Dives",
-        "limit": 3,
+        "limit": 2,
         "categories": [
           "tech-blog"
         ]
@@ -226,14 +226,14 @@
       },
       "finance": {
         "name": "Finance & Markets",
-        "limit": 2,
+        "limit": 1,
         "categories": [
           "finance-news"
         ]
       }
     },
     "default_group": "other",
-    "default_group_limit": 2
+    "default_group_limit": 1
   },
   "webhook": {
     "enabled": false,
