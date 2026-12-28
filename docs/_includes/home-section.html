@@ -1,34 +1,64 @@
 {%- comment -%}
-  One language's section of the home page. Its labels come from the language's
-  entry in _data/languages.yml (home.*), its list is that language's posts.
-  A language without an entry still gets a heading and its posts.
+  One language's section of the home page, enhanced with quick desktop/mobile
+  actions (Latest Briefing, Install App PWA trigger, RSS) and tappable cards.
 {%- endcomment -%}
 {%- assign meta = include.meta -%}
 {%- assign fallback_name = include.code | upcase -%}
 {%- assign name = meta.name | default: fallback_name -%}
 {%- assign dir = meta.dir | default: "ltr" -%}
+{%- assign latest = include.posts | first -%}
 <div id="lang-{{ include.code }}" class="lang-section" lang="{{ include.code }}" dir="{{ dir }}" markdown="1"
      data-name="{{ name | escape }}" data-switcher="{{ meta.switcher | default: 'Language' | escape }}">
 
 {% if meta -%}
 {{ meta.home.intro }}
 
-## {{ meta.home.docs }}
-
-{% for link in meta.home.links -%}
-- [{{ link.title }}]({{ link.url | relative_url }}) — {{ link.note }}
-{% endfor %}
+<div class="hz-hero-actions" markdown="0">
+  {% if latest %}
+  <a class="hz-btn hz-btn-primary" href="{{ latest.url | relative_url }}">
+    <span>Read Latest ({{ latest.date | date: "%b %d" }})</span>
+  </a>
+  {% endif %}
+  <button type="button" class="hz-btn hz-btn-install" data-hz-install>
+    <span>Install App</span>
+  </button>
+  {% if meta.feed %}
+  <a class="hz-btn hz-btn-ghost" href="{{ meta.feed | relative_url }}" aria-label="{{ meta.home.subscribe }}">
+    {% include rss-icon.html %}<span>RSS Feed</span>
+  </a>
+  {% endif %}
+</div>
 
 ## {{ meta.home.digest }}{% if meta.feed %} <a class="rss-icon" href="{{ meta.feed | relative_url }}" aria-label="{{ meta.home.subscribe }}">{% include rss-icon.html %}</a>{% endif %}
 {% else -%}
 ## {{ name }}
 {% endif %}
-<ul>
-{%- for post in include.posts limit:20 %}
-  <li><a href="{{ post.url | relative_url }}">{{ post.date | date: "%Y-%m-%d" }}</a></li>
-{%- else %}
-  <li><em>{{ meta.home.empty | default: "—" }}</em></li>
+
+{% if include.posts.size > 0 %}
+<div class="hz-digest-grid" markdown="0">
+{%- for post in include.posts limit:30 %}
+  <a class="hz-digest-card{% if forloop.first %} hz-digest-card--latest{% endif %}" href="{{ post.url | relative_url }}">
+    <span class="hz-digest-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+    <span class="hz-digest-meta">{% if forloop.first %}Latest Edition{% else %}Daily Briefing{% endif %}</span>
+    <span class="hz-digest-arrow" aria-hidden="true">→</span>
+  </a>
 {%- endfor %}
+</div>
+{% else %}
+<div class="hz-empty-card" markdown="0">
+  <p>{{ meta.home.empty | default: "—" }}</p>
+</div>
+{% endif %}
+
+{% if meta -%}
+<details class="hz-guides-box" markdown="0">
+<summary>{{ meta.home.docs }}</summary>
+<ul>
+{% for link in meta.home.links -%}
+  <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a> — {{ link.note }}</li>
+{% endfor %}
 </ul>
+</details>
+{% endif %}
 
 </div>
