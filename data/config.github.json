@@ -1,16 +1,35 @@
 {
   "ai": {
-    "provider": "gemini",
-    "model": "gemini-3.6-flash",
-    "api_key_env": "GOOGLE_API_KEY",
+    "models": [
+      {
+        "provider": "gemini",
+        "model": "gemini-3.5-flash-lite",
+        "api_key_env": "GOOGLE_API_KEY"
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "api_key_env": "GOOGLE_API_KEY"
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-2.5-flash-lite",
+        "api_key_env": "GOOGLE_API_KEY"
+      },
+      {
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "api_key_env": "GOOGLE_API_KEY"
+      }
+    ],
     "temperature": 0.3,
     "max_tokens": 8192,
-    "throttle_sec": 1.5,
+    "throttle_sec": 4.5,
     "languages": [
       "en"
     ],
-    "analysis_concurrency": 3,
-    "enrichment_concurrency": 3
+    "analysis_concurrency": 1,
+    "enrichment_concurrency": 1
   },
   "processing": {
     "profiles_dir": "profiles",
@@ -76,8 +95,8 @@
     ],
     "hackernews": {
       "enabled": true,
-      "fetch_top_stories": 35,
-      "min_score": 120,
+      "fetch_top_stories": 25,
+      "min_score": 130,
       "category": "tech-news",
       "profile": "tech-news"
     },
@@ -87,6 +106,20 @@
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
         "category": "ai-tools",
+        "profile": "tech-news"
+      },
+      {
+        "name": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Ars Technica",
+        "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+        "enabled": true,
+        "category": "tech-news",
         "profile": "tech-news"
       },
       {
@@ -135,8 +168,8 @@
         "content_extractor": "trafilatura"
       },
       {
-        "name": "Nature",
-        "url": "https://www.nature.com/nature.rss",
+        "name": "ScienceDaily",
+        "url": "https://www.sciencedaily.com/rss/top/science.xml",
         "enabled": true,
         "category": "science",
         "profile": "science-news"
@@ -151,48 +184,17 @@
       }
     ],
     "reddit": {
-      "enabled": true,
-      "subreddits": [
-        {
-          "subreddit": "MachineLearning",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 12,
-          "min_score": 50,
-          "category": "ai-ml",
-          "profile": "tech-news"
-        },
-        {
-          "subreddit": "LocalLLaMA",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 12,
-          "min_score": 60,
-          "category": "ai-ml",
-          "profile": "tech-news"
-        },
-        {
-          "subreddit": "science",
-          "enabled": true,
-          "sort": "hot",
-          "time_filter": "day",
-          "fetch_limit": 10,
-          "min_score": 200,
-          "category": "science",
-          "profile": "science-news"
-        }
-      ],
+      "enabled": false,
+      "subreddits": [],
       "users": [],
-      "fetch_comments": 8
+      "fetch_comments": 0
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 20,
+    "max_items": 16,
     "group_by": "profile",
     "profile_order": [
       "tech-news",
@@ -203,21 +205,21 @@
     "category_groups": {
       "tech-ai": {
         "name": "Tech & AI News",
-        "limit": 11,
+        "limit": 9,
         "categories": [
           "tech-news"
         ]
       },
       "engineering": {
         "name": "Engineering Deep Dives",
-        "limit": 4,
+        "limit": 3,
         "categories": [
           "tech-blog"
         ]
       },
       "science": {
         "name": "Science & Research",
-        "limit": 3,
+        "limit": 2,
         "categories": [
           "science-news"
         ]
