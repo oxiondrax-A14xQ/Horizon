@@ -1,0 +1,65 @@
+# The site's languages, in the order the switcher lists them.
+# English is listed first as the primary briefing language.
+- code: en
+  name: English
+  dir: ltr
+  switcher: Language
+  feed: feed-en.xml
+  home:
+    intro: "Your personal AI-curated news radar covering **Tech & AI**, **Engineering Deep Dives**, **Science & Research**, and **Finance**."
+    docs: Guides
+    digest: Daily Briefings
+    subscribe: Subscribe English RSS
+    empty: "No briefings published yet — add your GOOGLE_API_KEY secret in GitHub Actions and trigger the Daily Horizon Summary workflow to publish today's edition."
+    links:
+      - title: Configuration Guide
+        url: configuration
+        note: "AI providers, information sources, filtering, and environment variable substitution"
+      - title: Source Scrapers
+        url: scrapers
+        note: "Horizon scrapers for GitHub, Hacker News, RSS, Reddit, and more"
+      - title: Scoring System
+        url: scoring
+        note: "AI-based content analysis and the 0-10 scoring scale"
+- code: zh
+  name: 中文
+  dir: ltr
+  switcher: 选择语言
+  feed: feed-zh.xml
+  home:
+    intro: "欢迎来到 [Horizon](https://github.com/thysrael/Horizon)，一个 AI 驱动的信息聚合系统。"
+    docs: 文档
+    digest: 每日速递
+    subscribe: 订阅中文
+    empty: 暂无内容
+    links:
+      - title: 配置指南
+        url: configuration
+        note: "AI 提供商、信息源、过滤规则与环境变量替换"
+      - title: 信息源采集器
+        url: scrapers
+        note: "Horizon 如何从 GitHub、Hacker News、RSS、Reddit 采集内容"
+      - title: 评分系统
+        url: scoring
+        note: "基于 AI 的内容分析与 0-10 评分体系"
+- code: ar
+  name: العربية
+  dir: rtl
+  switcher: اللغة
+  feed: feed-ar.xml
+  home:
+    intro: "مرحباً بك في [Horizon](https://github.com/thysrael/Horizon)، وهو نظام يستعين بالذكاء الاصطناعي ليجمع لك المعلومات."
+    docs: أدلة الاستخدام (بالإنجليزية فقط)
+    digest: النشرة اليومية
+    subscribe: اشترك بالعربية
+    empty: لا توجد نشرات بعد
+    links:
+      - title: دليل الإعداد
+        url: configuration
+        note: "مزوّدو الذكاء الاصطناعي ومصادر المعلومات والتصفية وقراءة القيم من متغيرات البيئة"
+      - title: مصادر المحتوى
+        url: scrapers
+        note: "كيف يستقي Horizon مادته من GitHub وHacker News وRSS وReddit"
+      - title: نظام التقييم
+        url: scoring
+        note: "تحليل المحتوى بالذكاء الاصطناعي ومقياس التقييم من 0 إلى 10"

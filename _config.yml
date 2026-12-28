@@ -1,0 +1,26 @@
+theme: jekyll-theme-cayman
+title: Horizon Daily
+description: AI-curated daily briefings — Tech, AI, Engineering, Science & Finance
+baseurl: "/Horizon" # the subpath of your site, e.g. /blog
+url: "https://oxiondrax-a14xq.github.io" # the base hostname & protocol for your site
+
+# Build settings
+markdown: kramdown
+future: true # Allow future posts to be published
+plugins:
+  - jekyll-feed
+feed:
+  path: feed.xml
+include:
+  - "manifest.webmanifest"
+  - "sw.js"
+exclude:
+  - ".github"
+  - "node_modules"
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "default"

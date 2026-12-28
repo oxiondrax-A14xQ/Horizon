@@ -1,0 +1,37 @@
+---
+layout: null
+---
+{
+  "id": "{{ '/' | relative_url }}",
+  "name": "Horizon Daily News",
+  "short_name": "Horizon",
+  "description": "AI-curated daily briefings — Tech, AI, Engineering, Science & Finance",
+  "start_url": "{{ '/' | relative_url }}?source=pwa",
+  "scope": "{{ '/' | relative_url }}",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#312e81",
+  "background_color": "#1a1726",
+  "categories": ["news", "productivity"],
+  "icons": [
+    {
+      "src": "{{ '/assets/icons/icon-192.png' | relative_url }}",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "{{ '/assets/icons/icon-512.png' | relative_url }}",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "{{ '/assets/icons/icon-maskable-512.png' | relative_url }}",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
